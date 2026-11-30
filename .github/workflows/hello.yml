@@ -1,0 +1,13 @@
+name: Hello
+on: [push, workflow_dispatch]
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/hello
+        with:
+          who: Attinder
+
+# experiment 1: in action.yml, delete the shell: bash line, then push
+# experiment 2: in this file, move checkout below the hello step, then push

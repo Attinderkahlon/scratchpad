@@ -1,0 +1,13 @@
+name: Hello
+description: Say hello
+inputs:
+  who:
+    description: Who to greet
+    default: world
+runs:
+  using: composite
+  steps:
+    - run: echo "Hello, $WHO"
+      shell: bash
+      env:
+        WHO: ${{ inputs.who }}
